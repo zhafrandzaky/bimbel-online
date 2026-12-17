@@ -1,0 +1,3 @@
+virsh destroy: 00:45:13
+Domain 'ubuntu-server-cloud-2' destroyed
+

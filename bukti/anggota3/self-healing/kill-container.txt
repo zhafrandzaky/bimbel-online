@@ -1,0 +1,12 @@
+00:38:03 docker kill bimbel_portal.2.5dbl15fwelk7otqk5pde61cvy
+00:38:03 replika=3/3 worker=ready
+00:38:04 replika=2/3 worker=ready
+00:38:14 replika=3/3 worker=ready
+
+== hasil uji container
+replika berkurang setelah : 0.6 detik
+replika pulih 3/3 setelah: 11.0 detik
+NAME              NODE                 CURRENT STATE
+bimbel_portal.1   worker-60200124161   Running 31 minutes ago
+bimbel_portal.2   60200124161          Running less than a second ago
+bimbel_portal.3   worker-60200124161   Running 18 minutes ago
