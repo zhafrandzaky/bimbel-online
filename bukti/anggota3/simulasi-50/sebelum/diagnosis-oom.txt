@@ -1,0 +1,13 @@
+== OOM di container Nextcloud saat simulasi (dmesg)
+[Fri Dec 18 01:04:28 2026] apache2 invoked oom-killer: gfp_mask=0x1100cca(GFP_HIGHUSER_MOVABLE), order=0, oom_score_adj=0
+[Fri Dec 18 01:04:28 2026] oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=docker-07f4cc334c8915b98986a94e71aa0c7bd2ee627236cf7283ffa78eeee8d39eb3.scope,mems_allowed=0,oom_memcg=/system.slice/docker-07f4cc334c8915b98986a94e71aa0c7bd2ee627236cf7283ffa78eeee8d39eb3.scope,task_memcg=/system.slice/docker-07f4cc334c8915b98986a94e71aa0c7bd2ee627236cf7283ffa78eeee8d39eb3.scope,task=apache2,pid=31441,uid=33
+[Fri Dec 18 01:04:28 2026] Memory cgroup out of memory: Killed process 31441 (apache2) total-vm:375200kB, anon-rss:23924kB, file-rss:0kB, shmem-rss:10036kB, UID:33 pgtables:532kB oom_score_adj:0
+[Fri Dec 18 01:04:34 2026] apache2 invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+[Fri Dec 18 01:04:34 2026] oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=docker-07f4cc334c8915b98986a94e71aa0c7bd2ee627236cf7283ffa78eeee8d39eb3.scope,mems_allowed=0,oom_memcg=/system.slice/docker-07f4cc334c8915b98986a94e71aa0c7bd2ee627236cf7283ffa78eeee8d39eb3.scope,task_memcg=/system.slice/docker-07f4cc334c8915b98986a94e71aa0c7bd2ee627236cf7283ffa78eeee8d39eb3.scope,task=apache2,pid=2421,uid=33
+[Fri Dec 18 01:04:34 2026] Memory cgroup out of memory: Killed process 2421 (apache2) total-vm:370176kB, anon-rss:26028kB, file-rss:0kB, shmem-rss:4960kB, UID:33 pgtables:524kB oom_score_adj:0
+
+== batas resource Nextcloud saat itu
+{"Limits":{"NanoCPUs":1500000000,"MemoryBytes":1073741824}}
+
+== memcache.locking
+belum diatur (penguncian berkas lewat database)
