@@ -2,9 +2,9 @@
   "name": "bimbel-online",
   "version": "1.0.0",
   "description": "Portal kelas bimbel (Nextcloud)",
-  "main": "app.js",
+  "main": "src/app.js",
   "scripts": {
-    "start": "node app.js"
+    "start": "node src/app.js"
   },
   "dependencies": {
     "express": "^5.1.0",

@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const os = require('os');
-const kelas = require('./data/kelas.json');
+const kelas = require('../data/kelas.json');
 
 const app = express();
 require('../lib/auth')(app, { brand: 'Bimbel Cerdas Mandiri', warna: '#6d28d9', slogan: 'Kelas intensif matematika, bahasa Inggris, dan penalaran umum.', loginBg: '', aksi: {} });

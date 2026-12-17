@@ -1,0 +1,29 @@
+diff --git a/package.json b/package.json
+index 01c8aa3..3a50381 100644
+--- a/package.json
++++ b/package.json
+@@ -2,9 +2,9 @@
+   "name": "bimbel-online",
+   "version": "1.0.0",
+   "description": "Portal kelas bimbel (Nextcloud)",
+-  "main": "app.js",
++  "main": "src/app.js",
+   "scripts": {
+-    "start": "node app.js"
++    "start": "node src/app.js"
+   },
+   "dependencies": {
+     "express": "^5.1.0",
+diff --git a/src/app.js b/src/app.js
+index 9ee9626..cb50e81 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -1,7 +1,7 @@
+ require('dotenv').config();
+ const express = require('express');
+ const os = require('os');
+-const kelas = require('./data/kelas.json');
++const kelas = require('../data/kelas.json');
+ 
+ const app = express();
+ require('../lib/auth')(app, { brand: 'Bimbel Cerdas Mandiri', warna: '#6d28d9', slogan: 'Kelas intensif matematika, bahasa Inggris, dan penalaran umum.', loginBg: '', aksi: {} });
