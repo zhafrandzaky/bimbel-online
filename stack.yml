@@ -1,6 +1,6 @@
 services:
   portal:
-    image: 127.0.0.1:5000/bimbel-online:1.0
+    image: 127.0.0.1:5000/bimbel-online:1.1
     environment:
       SESSION_SECRET_FILE: /run/secrets/bimbel_session_secret
       NEXTCLOUD_URL: http://192.168.122.100:8080
@@ -79,13 +79,27 @@ services:
       - nc-data:/var/www/html
     ports:
       - "8080:80"
+    configs:
+      - source: nextcloud_apache_mpm
+        target: /etc/apache2/conf-enabled/zz-bimbel-mpm.conf
     networks: [bimbel-net]
     deploy:
       placement:
         constraints: [node.labels.role == data]
       restart_policy: { condition: on-failure, delay: 10s }
       resources:
-        limits: { cpus: "1.5", memory: 1G }
+        limits: { cpus: "1.5", memory: 1536M }
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "96mb"]
+    networks: [bimbel-net]
+    deploy:
+      placement:
+        constraints: [node.labels.role == data]
+      restart_policy: { condition: on-failure, delay: 5s }
+      resources:
+        limits: { cpus: "0.5", memory: 128M }
 
 volumes:
   portal-data:
@@ -106,3 +120,7 @@ secrets:
   bimbel_db_root_password: { external: true }
   bimbel_db_password: { external: true }
   bimbel_nc_admin_password: { external: true }
+
+configs:
+  nextcloud_apache_mpm:
+    file: ./nextcloud/apache-mpm.conf

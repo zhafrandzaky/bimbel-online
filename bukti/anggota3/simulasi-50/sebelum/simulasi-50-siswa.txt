@@ -1,0 +1,14 @@
+== pemanasan: login pertama tiap akun
+== simulasi: 50 siswa mengunggah berkas 200 KB bersamaan
+mulai  : 01:04:08
+selesai: 01:05:37
+== pencocokan jumlah berkas di server (dilihat dari akun tutor)
+
+== ringkasan simulasi 20261218-010354
+siswa mengunggah         : 50 (berkas 200 KB per siswa)
+unggahan sukses (201)    : 47
+unggahan gagal           : 3 (rincian di gagal.txt)
+waktu per unggahan       : min 1.15 s | rata-rata 45.52 s | p95 89.18 s | maks 89.22 s
+durasi total             : 89.26 s
+berkas tercatat di server: 47
+HASIL: TIDAK COCOK, periksa gagal.txt

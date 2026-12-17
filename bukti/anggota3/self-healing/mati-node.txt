@@ -1,0 +1,14 @@
+00:44:57 siap. Matikan VM worker dari laptop sekarang.
+00:44:57 replika=3/3 worker=ready sehat_di_node_hidup=1
+00:45:30 replika=3/3 worker=down sehat_di_node_hidup=1
+   -> worker terdeteksi mati
+00:45:41 replika=5/3 worker=down sehat_di_node_hidup=3
+
+== hasil uji node
+replika berkurang setelah : 0.0 detik
+replika pulih 3/3 setelah: 10.7 detik
+(dihitung sejak manager mendeteksi worker mati)
+NAME              NODE          CURRENT STATE
+bimbel_portal.1   60200124161   Running less than a second ago
+bimbel_portal.2   60200124161   Running less than a second ago
+bimbel_portal.3   60200124161   Running 2 minutes ago

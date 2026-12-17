@@ -1,0 +1,14 @@
+Uji izin Nextcloud 2026-12-18 00:53:15 dari zyy, peserta: siswa2
+| No | Skenario | Diharapkan (HTTP) | Nyata (HTTP) | Hasil |
+|---|---|---|---|---|
+| 1 | siswa2 unggah berkas baru ke Setoran-Latihan | 201 | 201 | LULUS |
+| 2 | siswa2 unggah berkas ke Materi-Bimbel (dilarang) | 403 | 403 | LULUS |
+| 3 | siswa2 unduh materi dari Materi-Bimbel | 200 | 200 | LULUS |
+| 4 | siswa2 hapus materi di Materi-Bimbel (dilarang) | 403 | 403 | LULUS |
+| 5 | siswa2 menimpa setorannya sendiri (dilarang) | 403 | 403 | LULUS |
+| 6 | siswa2 hapus setorannya sendiri (dilarang) | 403 | 403 | LULUS |
+| 7 | akses dengan password salah ditolak | 401 | 401 | LULUS |
+| 8 | tutor unggah materi baru ke Materi-Bimbel | 201 | 201 | LULUS |
+| 9 | tutor membaca setoran siswa2 di Setoran-Latihan | 200 | 200 | LULUS |
+
+lulus 9 dari 9 skenario

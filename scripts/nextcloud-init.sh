@@ -11,6 +11,13 @@ echo "== 1. aplikasi Group folders"
 occ app:enable groupfolders >/dev/null 2>&1 || occ app:install groupfolders
 echo "groupfolders aktif"
 
+echo "== 1b. cache APCu dan penguncian berkas lewat Redis (B-10)"
+occ config:system:set redis host --value=redis >/dev/null
+occ config:system:set redis port --value=6379 --type=integer >/dev/null
+occ config:system:set memcache.local --value='\OC\Memcache\APCu' >/dev/null
+occ config:system:set memcache.locking --value='\OC\Memcache\Redis' >/dev/null
+echo "memcache.locking: $(occ config:system:get memcache.locking)"
+
 echo "== 2. grup"
 for g in tutor siswa; do
   if occ group:info "$g" >/dev/null 2>&1; then echo "grup $g sudah ada"; else occ group:add "$g"; fi

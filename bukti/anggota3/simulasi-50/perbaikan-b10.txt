@@ -1,0 +1,10 @@
+== perbaikan B-10 terpasang
+batas Nextcloud: {"NanoCPUs":1500000000,"MemoryBytes":1610612736}
+    MaxRequestWorkers 25
+\OC\Memcache\Redis
+PONG
+ID             NAME               MODE         REPLICAS   IMAGE                              PORTS
+0mcbqhgywy0u   bimbel_db          replicated   1/1        mariadb:11.4                       
+8i0tfnzgp8u7   bimbel_nextcloud   replicated   1/1        nextcloud:apache                   *:8080->80/tcp
+zizfjcuofddd   bimbel_portal      replicated   3/3        127.0.0.1:5000/bimbel-online:1.1   *:4001->4001/tcp
+blrd5tn8pkun   bimbel_redis       replicated   1/1        redis:7-alpine                     
