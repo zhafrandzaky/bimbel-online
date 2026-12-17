@@ -1,0 +1,5 @@
+ID                            HOSTNAME             STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+xwnmrr4kcx3c8mrmxh4hr6fdt *   60200124161          Ready     Active         Leader           29.10.2
+rqwnkc392xk19ccgd5z2papgo     worker-60200124161   Ready     Active                          29.10.2
+60200124161  role=manager  labels=map[role:data]  status=ready  addr=192.168.122.100
+worker-60200124161  role=worker  labels=map[role:app]  status=ready  addr=192.168.122.101
