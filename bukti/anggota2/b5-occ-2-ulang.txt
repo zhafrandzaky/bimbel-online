@@ -1,0 +1,26 @@
+== 1. aplikasi Group folders
+groupfolders aktif
+== 2. grup
+grup tutor sudah ada
+grup siswa sudah ada
+== 3. akun
+akun tutor sudah ada
+akun siswa1 sudah ada
+akun siswa2 sudah ada
+akun siswa3 sudah ada
+== 4. folder bersama
+folder Materi-Bimbel sudah ada (id 1)
+folder Setoran-Latihan sudah ada (id 2)
+== 5. izin dasar per grup
+== 6. ACL: siswa hanya boleh unggah file baru di Setoran-Latihan
+== 7. ringkasan
++-----------+-----------------+-------------+-----------+------+----------------------+-----------------------------+
+| Folder Id | Name            | Groups      | Quota     | Size | Advanced Permissions | Manage advanced permissions |
++-----------+-----------------+-------------+-----------+------+----------------------+-----------------------------+
+| 1         | Materi-Bimbel   | siswa: read | Unlimited | 0    | Disabled             |                             |
+|           |                 | tutor:      |           |      |                      |                             |
+| 2         | Setoran-Latihan | siswa:      | Unlimited | 0    | Enabled              |                             |
+|           |                 | tutor:      |           |      |                      |                             |
++-----------+-----------------+-------------+-----------+------+----------------------+-----------------------------+
+izin efektif siswa1 di Setoran-Latihan:
++read, -write, +create, -delete, -share
