@@ -1,0 +1,10 @@
+== setelah worker aktif kembali dan portal disebar ulang
+HOSTNAME             STATUS    AVAILABILITY
+60200124161          Ready     Active
+worker-60200124161   Ready     Active
+NAME                 NODE                 CURRENT STATE
+bimbel_db.1          60200124161          Running 45 minutes ago
+bimbel_nextcloud.1   60200124161          Running 45 minutes ago
+bimbel_portal.1      worker-60200124161   Running 52 seconds ago
+bimbel_portal.2      60200124161          Running 20 seconds ago
+bimbel_portal.3      worker-60200124161   Running 36 seconds ago

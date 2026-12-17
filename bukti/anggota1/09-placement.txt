@@ -1,0 +1,20 @@
+== node dan label
+HOSTNAME             STATUS    AVAILABILITY   MANAGER STATUS
+60200124161          Ready     Active         Leader
+worker-60200124161   Ready     Active         
+60200124161: role=data
+worker-60200124161: role=app
+
+== constraint per service
+bimbel_db: constraints=[node.labels.role == data] preferences=[]
+bimbel_nextcloud: constraints=[node.labels.role == data] preferences=[]
+bimbel_portal: constraints=[] preferences=[{0x3074b369ba50}]
+
+== lokasi task
+NAME                 NODE                 CURRENT STATE
+bimbel_db.1          60200124161          Running 40 minutes ago
+bimbel_nextcloud.1   60200124161          Running 41 minutes ago
+bimbel_portal.1      worker-60200124161   Running 41 minutes ago
+bimbel_portal.2      60200124161          Running 41 minutes ago
+bimbel_portal.3      worker-60200124161   Running 41 minutes ago
+bimbel_portal: preferences=[{"Spread":{"SpreadDescriptor":"node.hostname"}}]

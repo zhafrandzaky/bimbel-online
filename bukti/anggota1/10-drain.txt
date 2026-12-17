@@ -1,0 +1,10 @@
+== setelah drain worker
+HOSTNAME             STATUS    AVAILABILITY
+60200124161          Ready     Active
+worker-60200124161   Ready     Drain
+NAME                 NODE          CURRENT STATE
+bimbel_db.1          60200124161   Running 42 minutes ago
+bimbel_nextcloud.1   60200124161   Running 43 minutes ago
+bimbel_portal.1      60200124161   Running less than a second ago
+bimbel_portal.2      60200124161   Running 43 minutes ago
+bimbel_portal.3      60200124161   Running less than a second ago
