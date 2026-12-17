@@ -1,0 +1,54 @@
+digraph G {
+  graph [rankdir=TB, fontname="Inter", fontsize=12, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.55, compound=true,
+         label="Arsitektur Bimbel Cerdas Mandiri - Kelompok 8 (Docker Swarm 2 node)", labelloc=t, fontsize=16];
+  node  [fontname="Inter", fontsize=11, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#5b6472", penwidth=1.2];
+  edge  [fontname="Inter", fontsize=9.5, color="#5b6472", fontcolor="#33404d"];
+
+  subgraph cluster_luar {
+    label="Akses dari luar cluster"; style="rounded,dashed"; color="#9aa3ad"; fontcolor="#33404d";
+    pengguna [label="Siswa / Tutor / Asisten\n(browser)", fillcolor="#eef3f8"];
+    laptop   [label="Laptop host (CachyOS)\nlibvirt NAT 192.168.122.0/24", fillcolor="#eef3f8"];
+    ts       [label="Tailscale\n100.107.122.71", fillcolor="#eef3f8"];
+  }
+
+  subgraph cluster_swarm {
+    label="Docker Swarm  |  overlay bimbel-net 10.0.1.0/24  |  ingress routing mesh: 4001, 8080"; style="rounded"; color="#2f6f9f"; fontcolor="#2f6f9f"; penwidth=1.6;
+
+    subgraph cluster_vm1 {
+      label="VM1  60200124161  (manager, Leader)\n192.168.122.100  |  label role=data  |  5 GB RAM"; style="rounded,filled"; fillcolor="#f3f7fb"; color="#2f6f9f";
+      fw1    [label="ufw + DOCKER-USER\nmasuk: 22, 4001, 8080\n2377/7946/4789, 2049 hanya dari .101\n5000 di-DROP dari luar", shape=note, fillcolor="#fff7e6", color="#b7791f"];
+      p2     [label="bimbel_portal.2\nNode.js, user node\n0.5 CPU / 256 MB", fillcolor="#e8f4ec", color="#2f855a"];
+      nc     [label="bimbel_nextcloud\nnextcloud:apache :80\nconstraint role==data", fillcolor="#e9eefb", color="#3c5bb0"];
+      db     [label="bimbel_db\nmariadb:11.4\nconstraint role==data", fillcolor="#e9eefb", color="#3c5bb0"];
+      reg    [label="registry:2  :5000\nbimbel-online:1.0", fillcolor="#f1ecfa", color="#6b46c1"];
+      nfs    [label="NFS server\n/srv/bimbel/portal-data\n(db.json portal)", shape=cylinder, fillcolor="#fdf2e9", color="#c05621"];
+      vdb    [label="volume db-data", shape=cylinder, fillcolor="#fdf2e9", color="#c05621"];
+      vnc    [label="volume nc-data\nMateri-Bimbel, Setoran-Latihan", shape=cylinder, fillcolor="#fdf2e9", color="#c05621"];
+      sec    [label="Docker secrets (Raft)\nsession_secret, db_root_password\ndb_password, nc_admin_password", shape=note, fillcolor="#fdecec", color="#c53030"];
+    }
+
+    subgraph cluster_vm2 {
+      label="VM2  worker-60200124161  (worker)\n192.168.122.101  |  label role=app  |  3 GB RAM"; style="rounded,filled"; fillcolor="#f3f7fb"; color="#2f6f9f";
+      fw2    [label="ufw + DOCKER-USER\nmasuk: 22, 4001, 8080\nSwarm hanya dari .100\n5000 di-DROP dari luar", shape=note, fillcolor="#fff7e6", color="#b7791f"];
+      p1     [label="bimbel_portal.1", fillcolor="#e8f4ec", color="#2f855a"];
+      p3     [label="bimbel_portal.3", fillcolor="#e8f4ec", color="#2f855a"];
+      nfsc   [label="klien NFS\n(volume portal-data)", shape=cylinder, fillcolor="#fdf2e9", color="#c05621"];
+    }
+  }
+
+  pengguna -> laptop [label="http :4001 portal\nhttp :8080 Nextcloud"];
+  pengguna -> ts     [label="akses jarak jauh"];
+  laptop -> fw1; laptop -> fw2; ts -> fw1;
+  fw1 -> p2 [label="mesh 4001"]; fw2 -> p1 [label="mesh 4001"]; fw2 -> p3;
+  fw1 -> nc [label="mesh 8080"];
+
+  nc -> db   [label="MySQL :3306\nvia bimbel-net"];
+  db -> vdb; nc -> vnc;
+  p2 -> nfs  [label="DATA_DIR"];
+  p1 -> nfsc; p3 -> nfsc;
+  nfsc -> nfs [label="NFSv4 :2049", style=dashed, color="#c05621", fontcolor="#c05621"];
+  reg -> p1 [label="pull image\n127.0.0.1:5000", style=dashed, color="#6b46c1", fontcolor="#6b46c1"];
+  p2 -> p1 [label="Swarm 2377 / 7946 / 4789\nhanya antar node", dir=both, style=bold, color="#2f6f9f", fontcolor="#2f6f9f", constraint=false];
+  sec -> p2 [style=dotted, color="#c53030", arrowhead=none];
+  sec -> db [style=dotted, color="#c53030", arrowhead=none];
+}
