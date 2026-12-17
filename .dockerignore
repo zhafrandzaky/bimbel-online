@@ -1,0 +1,10 @@
+node_modules
+data-app
+.env
+.git
+bukti
+*.md
+Dockerfile
+.dockerignore
+stack.yml
+scripts
