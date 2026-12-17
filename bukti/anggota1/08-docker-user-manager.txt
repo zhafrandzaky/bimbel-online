@@ -1,0 +1,28 @@
+-N DOCKER-USER
+-A DOCKER-USER -i tailscale0 -p tcp -m conntrack --ctorigdstport 5000 -j DROP
+-A DOCKER-USER -i enp1s0 -p tcp -m conntrack --ctorigdstport 5000 -j DROP
+
+# BEGIN bimbel: registry 5000 hanya untuk internal Swarm
+*filter
+:DOCKER-USER - [0:0]
+-I DOCKER-USER -i enp1s0 -p tcp -m conntrack --ctorigdstport 5000 -j DROP
+-I DOCKER-USER -i tailscale0 -p tcp -m conntrack --ctorigdstport 5000 -j DROP
+COMMIT
+# END bimbel
+
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    192.168.122.0/24           # SSH dari laptop
+[ 2] 22/tcp on tailscale0       ALLOW IN    Anywhere                   # SSH via Tailscale
+[ 3] 4001/tcp                   ALLOW IN    Anywhere                   # Portal bimbel
+[ 4] 2377/tcp                   ALLOW IN    192.168.122.101            # Swarm manajemen
+[ 5] 7946                       ALLOW IN    192.168.122.101            # Swarm node discovery
+[ 6] 4789/udp                   ALLOW IN    192.168.122.101            # Swarm overlay VXLAN
+[ 7] 2049/tcp                   ALLOW IN    192.168.122.101            # NFS dari worker
+[ 8] 8080/tcp                   ALLOW IN    Anywhere                   # Nextcloud bimbel
+[ 9] 22/tcp (v6) on tailscale0  ALLOW IN    Anywhere (v6)              # SSH via Tailscale
+[10] 4001/tcp (v6)              ALLOW IN    Anywhere (v6)              # Portal bimbel
+[11] 8080/tcp (v6)              ALLOW IN    Anywhere (v6)              # Nextcloud bimbel
+
