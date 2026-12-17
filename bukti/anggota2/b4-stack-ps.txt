@@ -1,0 +1,6 @@
+NAME                 NODE                 CURRENT STATE
+bimbel_db.1          60200124161          Running 46 seconds ago
+bimbel_nextcloud.1   60200124161          Running 57 seconds ago
+bimbel_portal.1      worker-60200124161   Running about a minute ago
+bimbel_portal.2      60200124161          Running about a minute ago
+bimbel_portal.3      worker-60200124161   Running about a minute ago

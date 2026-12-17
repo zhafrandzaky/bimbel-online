@@ -1,0 +1,71 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 901B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 126B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 55.86kB done
+#4 DONE 0.0s
+
+#5 [deps 1/4] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#5 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.0s done
+#5 DONE 0.1s
+
+#6 [deps 2/4] WORKDIR /app
+#6 DONE 0.0s
+
+#7 [deps 3/4] COPY package.json package-lock.json ./
+#7 DONE 0.1s
+
+#8 [deps 4/4] RUN npm ci --omit=dev --no-audit --no-fund
+#8 1.352 
+#8 1.352 added 66 packages in 1s
+#8 1.354 npm notice
+#8 1.354 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#8 1.354 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#8 1.354 npm notice To update run: npm install -g npm@12.2.3
+#8 1.354 npm notice
+#8 DONE 1.4s
+
+#9 [stage-1 3/9] COPY --from=deps --chown=node:node /app/node_modules ./node_modules
+#9 DONE 0.1s
+
+#10 [stage-1 4/9] COPY --chown=node:node package.json ./
+#10 DONE 0.1s
+
+#11 [stage-1 5/9] COPY --chown=node:node src ./src
+#11 DONE 0.1s
+
+#12 [stage-1 6/9] COPY --chown=node:node lib ./lib
+#12 DONE 0.1s
+
+#13 [stage-1 7/9] COPY --chown=node:node data ./data
+#13 DONE 0.1s
+
+#14 [stage-1 8/9] COPY --chown=node:node public ./public
+#14 DONE 0.1s
+
+#15 [stage-1 9/9] RUN mkdir -p /app/data-app && chown node:node /app/data-app
+#15 DONE 0.2s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 0.4s done
+#16 exporting manifest sha256:38e0dd90c66b22f6fe963e5d0b7b8f310c0552e5acbb1b5bc2a1c3c7d98b8516
+#16 exporting manifest sha256:38e0dd90c66b22f6fe963e5d0b7b8f310c0552e5acbb1b5bc2a1c3c7d98b8516 0.0s done
+#16 exporting config sha256:b9f7d1a31cdb2ef375b49998a52c8a8b4db4afa2435aef0d5061012431655771 0.0s done
+#16 exporting attestation manifest sha256:4d6c1c95ebd858e64dd12834b611a7975760b527c636da38ac1f18fc83288e4a 0.0s done
+#16 exporting manifest list sha256:e4c823acafe273c7c44e2c844d5496174f3d69c232b05d658bb648ba84a79517 0.0s done
+#16 naming to docker.io/library/bimbel-online:1.0
+#16 naming to docker.io/library/bimbel-online:1.0 done
+#16 unpacking to docker.io/library/bimbel-online:1.0
+#16 unpacking to docker.io/library/bimbel-online:1.0 0.2s done
+#16 DONE 0.8s

@@ -1,0 +1,46 @@
+Unable to find image 'node:22-alpine' locally
+22-alpine: Pulling from library/node
+b010ad9adf5f: Pulling fs layer
+da0a1c98e295: Pulling fs layer
+25ad975b7712: Pulling fs layer
+34f7e5454db8: Pulling fs layer
+b010ad9adf5f: Download complete
+da0a1c98e295: Download complete
+da0a1c98e295: Pull complete
+73101aabb4ed: Download complete
+34f7e5454db8: Download complete
+2ce1bdac2fb3: Download complete
+25ad975b7712: Download complete
+b010ad9adf5f: Pull complete
+34f7e5454db8: Pull complete
+25ad975b7712: Pull complete
+Digest: sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+Status: Downloaded newer image for node:22-alpine
+
+added 66 packages in 6s
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> bimbel-online@1.0.0 start
+> node app.js
+
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module '/app/app.js'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.24.0
