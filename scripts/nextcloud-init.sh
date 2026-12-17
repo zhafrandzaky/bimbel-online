@@ -56,10 +56,13 @@ occ groupfolders:group "$M" siswa read
 occ groupfolders:group "$S" tutor read write delete share
 occ groupfolders:group "$S" siswa read write
 
-echo "== 6. ACL: siswa hanya boleh unggah file baru di Setoran-Latihan"
+echo "== 6. ACL: di akar Setoran-Latihan siswa hanya melihat; unggah lewat subfolder masing-masing (B-09)"
 occ groupfolders:permissions "$S" --enable
-occ groupfolders:permissions "$S" -g siswa / -- +read +create -write -delete -share
+occ groupfolders:permissions "$S" -g siswa / -- +read -create -write -delete -share
 
 echo "== 7. ringkasan"
 occ groupfolders:list
 echo "izin efektif siswa1 di Setoran-Latihan:"; occ groupfolders:permissions "$S" -t -u siswa1 /
+
+echo "== 8. setoran per siswa (B-09)"
+PASS_TUTOR="$PASS_TUTOR" "$(dirname "$0")/setoran-per-siswa.sh"
