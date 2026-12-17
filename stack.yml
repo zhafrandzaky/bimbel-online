@@ -3,7 +3,7 @@ services:
     image: 127.0.0.1:5000/bimbel-online:1.1
     environment:
       SESSION_SECRET_FILE: /run/secrets/bimbel_session_secret
-      NEXTCLOUD_URL: http://192.168.122.100:8080
+      NEXTCLOUD_URL: http://100.107.122.71:8080
       FOLDER_1: Materi-Bimbel
       FOLDER_2: Setoran-Latihan
     secrets: [bimbel_session_secret]

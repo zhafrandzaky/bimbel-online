@@ -1,0 +1,15 @@
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    192.168.122.0/24           # SSH dari laptop
+[ 2] 4001/tcp                   ALLOW IN    Anywhere                   # Portal bimbel
+[ 3] 2377/tcp                   ALLOW IN    192.168.122.101            # Swarm manajemen
+[ 4] 7946                       ALLOW IN    192.168.122.101            # Swarm node discovery
+[ 5] 4789/udp                   ALLOW IN    192.168.122.101            # Swarm overlay VXLAN
+[ 6] 2049/tcp                   ALLOW IN    192.168.122.101            # NFS dari worker
+[ 7] 8080/tcp                   ALLOW IN    Anywhere                   # Nextcloud bimbel
+[ 8] 22/tcp on tailscale0       ALLOW IN    100.64.124.52              # SSH via Tailscale hanya laptop Zhafran
+[ 9] 4001/tcp (v6)              ALLOW IN    Anywhere (v6)              # Portal bimbel
+[10] 8080/tcp (v6)              ALLOW IN    Anywhere (v6)              # Nextcloud bimbel
+
