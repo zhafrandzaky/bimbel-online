@@ -21,7 +21,7 @@ mulai=$(date +%s.%N); echo "mulai  : $(date +%T)"
 for i in $(seq -w 1 "$N"); do
   u=siswauji$i
   curl -s -m 120 -o /dev/null -w "$u %{http_code} %{time_total}\n" -u "$u:$PASS_SISWA" \
-       -T "$F" "$(dav "$u" "setoran-$u-$TS.bin")" > "$OUT/$u.log" &
+       -T "$F" "$(dav "$u" "$u/setoran-$u-$TS.bin")" > "$OUT/$u.log" &
 done
 wait
 selesai=$(date +%s.%N); echo "selesai: $(date +%T)"
@@ -34,7 +34,7 @@ waktu=$(awk '{print $3}' "$OUT/hasil-per-siswa.txt" | sort -n | awk '{a[NR]=$1; 
 total=$(awk -v a="$mulai" -v b="$selesai" 'BEGIN{printf "%.2f", b-a}')
 
 echo "== pencocokan jumlah berkas di server (dilihat dari akun tutor)"
-server=$(curl -s -u "tutor:$PASS_TUTOR" -X PROPFIND -H "Depth: 1" "$(dav tutor '')" \
+server=$(for i in $(seq -w 1 "$N"); do curl -s -u "tutor:$PASS_TUTOR" -X PROPFIND -H "Depth: 1" "$(dav tutor "siswauji$i/")"; done \
          | grep -o "setoran-siswauji[0-9]*-$TS\.bin" | sort -u | wc -l)
 
 echo

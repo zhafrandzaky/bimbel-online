@@ -1,0 +1,13 @@
+folder Setoran-Latihan id 2
+== 1. akar: siswa hanya melihat isi, tidak bisa mengunggah langsung
+== 2. pindahkan berkas lepas di akar ke _arsip-uji
+berkas dipindah: 0
+== 3. subfolder per siswa
+siswa: 53, folder baru: 0
+izin per siswa diterapkan
+== 4. cek
+isi akar dilihat tutor: 54 folder, 0 berkas
+siswa2 di folder siswa2 : +read, -write, +create, -delete, -share
+siswa2 di folder siswa1 : -read, -write, -create, -delete, -share
+siswa2 di akar          : +read, -write, -create, -delete, -share
+tutor di folder siswa1  : +read, +write, +create, +delete, +share
