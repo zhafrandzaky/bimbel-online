@@ -1,0 +1,38 @@
+diff --git a/.gitignore b/.gitignore
+index e50247b..e35e14a 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,2 +1,3 @@
+ node_modules/
+ data-app/
++.env
+diff --git a/lib/auth.js b/lib/auth.js
+index e896b41..844055d 100644
+--- a/lib/auth.js
++++ b/lib/auth.js
+@@ -7,7 +7,9 @@ const express = require('express');
+ module.exports = function pasang(app, opsi) {
+   const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, '..', 'data-app');
+   const DB_FILE = path.join(DATA_DIR, 'db.json');
+-  const RAHASIA = process.env.SESSION_SECRET || 'ganti-rahasia-ini';
++  const RAHASIA = process.env.SESSION_SECRET_FILE
++    ? fs.readFileSync(process.env.SESSION_SECRET_FILE, 'utf8').trim()
++    : (process.env.SESSION_SECRET || 'ganti-rahasia-ini');
+   const warna = opsi.warna || '#1f2d4d';
+   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+ 
+diff --git a/src/app.js b/src/app.js
+index cb50e81..d488980 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -9,8 +9,8 @@ app.use(express.static(require('path').join(__dirname, '../public')));
+ const PORT = process.env.PORT || 4001;
+ const HOST = process.env.HOST || '0.0.0.0';
+ const NC = (process.env.NEXTCLOUD_URL || '').replace(/\/$/, '');
+-const F1 = `${NC}/index.php/apps/files/?dir=/${process.env.FOLDER_1}`;
+-const F2 = `${NC}/index.php/apps/files/?dir=/${process.env.FOLDER_2}`;
++const F1 = `${NC}/index.php/apps/files/?dir=/${process.env.FOLDER_1 || 'Materi-Bimbel'}`;
++const F2 = `${NC}/index.php/apps/files/?dir=/${process.env.FOLDER_2 || 'Setoran-Latihan'}`;
+ 
+ function halaman(crumb, isi) {
+   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

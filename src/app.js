@@ -9,8 +9,8 @@ app.use(express.static(require('path').join(__dirname, '../public')));
 const PORT = process.env.PORT || 4001;
 const HOST = process.env.HOST || '0.0.0.0';
 const NC = (process.env.NEXTCLOUD_URL || '').replace(/\/$/, '');
-const F1 = `${NC}/index.php/apps/files/?dir=/${process.env.FOLDER_1}`;
-const F2 = `${NC}/index.php/apps/files/?dir=/${process.env.FOLDER_2}`;
+const F1 = `${NC}/index.php/apps/files/?dir=/${process.env.FOLDER_1 || 'Materi-Bimbel'}`;
+const F2 = `${NC}/index.php/apps/files/?dir=/${process.env.FOLDER_2 || 'Setoran-Latihan'}`;
 
 function halaman(crumb, isi) {
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
